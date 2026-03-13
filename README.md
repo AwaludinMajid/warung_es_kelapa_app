@@ -1,20 +1,23 @@
 # Warung Es Kelapa App
 
-Aplikasi Flutter untuk mengelola warung es kelapa, menyediakan fitur pemesanan, manajemen produk, dan integrasi dengan Firebase untuk penyimpanan data dan autentikasi.
+Aplikasi Flutter untuk manajemen warung es kelapa, menyediakan fitur pengelolaan stok, penjualan, analisis data, dan manajemen pengguna dengan integrasi Firebase untuk autentikasi dan penyimpanan data.
 
 ## Fitur Utama
 
-- **Pemesanan Online**: Pengguna dapat memesan es kelapa secara online.
-- **Manajemen Produk**: Admin dapat menambah, mengedit, dan menghapus produk.
-- **Autentikasi**: Login dan registrasi menggunakan Firebase Auth.
-- **Penyimpanan Data**: Menggunakan Firestore untuk menyimpan data produk dan pesanan.
-- **UI Responsif**: Desain antarmuka yang ramah pengguna untuk mobile.
+- **Dashboard Admin**: Tampilan statistik penjualan, stok, dan pengguna.
+- **Manajemen Stok**: Tambah, edit, dan hapus produk/stok es kelapa.
+- **Manajemen Penjualan**: Rekam dan lihat data penjualan harian.
+- **Manajemen Pengguna**: Kelola akun admin dan karyawan.
+- **Analisis Data**: Grafik penjualan dan produk terlaris.
+- **Autentikasi**: Login menggunakan Firebase Auth.
+- **Penyimpanan Data**: Menggunakan Firestore untuk menyimpan data stok, penjualan, dan pengguna.
 
 ## Teknologi yang Digunakan
 
 - **Flutter**: Framework untuk pengembangan aplikasi mobile cross-platform.
 - **Firebase**: Untuk autentikasi (Auth), penyimpanan data (Firestore), dan konfigurasi (Firebase Core).
 - **Dart**: Bahasa pemrograman utama.
+- **fl_chart**: Untuk visualisasi data dalam bentuk grafik.
 
 ## Diagram Proyek
 
