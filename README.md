@@ -113,6 +113,18 @@ lib/
 
 ---
 
+## Screenshot Aplikasi
+
+Berikut adalah beberapa screenshot dari aplikasi:
+
+![Logo Warung](lib/assets/logowarung.png)
+
+![Dashboard Admin](lib/assets/dashboard_admin.jpg)
+
+![Dashboard Karyawan](lib/assets/dashboard_karyawan.jpg)
+
+---
+
 ## Tujuan Project
 
 Project ini dibuat untuk:
