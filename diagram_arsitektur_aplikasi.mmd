@@ -1,0 +1,103 @@
+---
+config:
+  layout: elk
+---
+graph LR
+    subgraph CLIENT["📱 CLIENT LAYER - Flutter App"]
+        UI["🎨 UI Layer<br/>Pages & Widgets"]
+        LOGIC["⚙️ Business Logic<br/>State Management<br/>Provider"]
+        SERVICES["🔧 Services Layer<br/>AuthService<br/>DataService"]
+    end
+    
+    subgraph NETWORK["🌐 NETWORK LAYER"]
+        FIREBASE["Firebase SDK"]
+        HTTP["HTTP Client"]
+    end
+    
+    subgraph BACKEND["☁️ BACKEND - Firebase"]
+        AUTH["🔐 Firebase Auth<br/>• Email/Password<br/>• User Management"]
+        FIRESTORE["💾 Cloud Firestore<br/>• Real-time Database<br/>• Collections:<br/>  - users<br/>  - stok<br/>  - penjualan<br/>  - settings"]
+        RULES["🔒 Firestore Rules<br/>• Role-based Security"]
+    end
+    
+    subgraph DATA["📊 DATA COLLECTIONS"]
+        C_USERS[["👥 Users Collection<br/>━━━━━━━━━<br/>• uid<br/>• email<br/>• nama_lengkap<br/>• role: admin/karyawan<br/>• created_at"]]
+        
+        C_STOK[["📦 Stok Collection<br/>━━━━━━━━━<br/>• id<br/>• nama<br/>• harga<br/>• jumlah<br/>• kategori"]]
+        
+        C_PENJUALAN[["🧾 Penjualan Collection<br/>━━━━━━━━━<br/>• id<br/>• tanggal<br/>• items[]<br/>• total_harga<br/>• karyawan_id"]]
+        
+        C_SETTINGS[["⚙️ Settings Collection<br/>━━━━━━━━━<br/>• nama_warung<br/>• slogan<br/>• alamat<br/>• jam_buka<br/>• no_wa<br/>• map_embed"]]
+    end
+    
+    subgraph MODELS["📦 DATA MODELS"]
+        M_USER["User Model<br/>━━━━<br/>username<br/>role<br/>namaLengkap"]
+        M_STOK["Stok Model<br/>━━━━<br/>nama<br/>harga<br/>jumlah"]
+        M_PENJUALAN["Penjualan Model<br/>━━━━<br/>items<br/>totalHarga<br/>tanggal"]
+    end
+    
+    subgraph UTILS["🛠️ UTILITIES"]
+        CONST["📝 Constants.dart<br/>Colors, Strings, Routes"]
+        THEME["🎨 Theme.dart<br/>Light/Dark Theme"]
+        FORMAT["📅 Formatters<br/>Date, Currency"]
+    end
+    
+    subgraph PAGES["📄 PAGES/SCREENS"]
+        P_ADMIN["Admin Pages<br/>━━━━━━<br/>• Dashboard<br/>• Manajemen Stok<br/>• Manajemen User<br/>• Analisis<br/>• Pengaturan<br/>• Penjualan"]
+        
+        P_KARYAWAN["Karyawan Pages<br/>━━━━━━━<br/>• Dashboard<br/>• Pencatatan Penjualan<br/>• Lihat Stok<br/>• Riwayat"]
+    end
+    
+    %% Connections
+    CLIENT --> UI
+    UI --> LOGIC
+    LOGIC --> SERVICES
+    SERVICES --> NETWORK
+    NETWORK --> FIREBASE
+    NETWORK --> HTTP
+    
+    FIREBASE --> AUTH
+    FIREBASE --> FIRESTORE
+    FIRESTORE --> RULES
+    
+    FIRESTORE --> C_USERS
+    FIRESTORE --> C_STOK
+    FIRESTORE --> C_PENJUALAN
+    FIRESTORE --> C_SETTINGS
+    
+    LOGIC --> MODELS
+    M_USER --> C_USERS
+    M_STOK --> C_STOK
+    M_PENJUALAN --> C_PENJUALAN
+    
+    LOGIC --> UTILS
+    CONST --> PAGES
+    THEME --> PAGES
+    
+    UI --> P_ADMIN
+    UI --> P_KARYAWAN
+    
+    SERVICES --> MODELS
+    
+    %% Styling
+    style CLIENT fill:#e8f4f8,stroke:#01579b,stroke-width:2px,color:#000
+    style UI fill:#b3e5fc,stroke:#0277bd,color:#000
+    style LOGIC fill:#80deea,stroke:#0288d1,color:#000
+    style SERVICES fill:#4dd0e1,stroke:#0097a7,color:#000
+    
+    style NETWORK fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#000
+    
+    style BACKEND fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
+    style AUTH fill:#e1bee7,stroke:#6a1b9a,color:#000
+    style FIRESTORE fill:#ce93d8,stroke:#7b1fa2,color:#000
+    style RULES fill:#f8bbd0,stroke:#ad1457,color:#000
+    
+    style DATA fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
+    style C_USERS fill:#ffe0b2,stroke:#e65100,color:#000
+    style C_STOK fill:#ffe0b2,stroke:#e65100,color:#000
+    style C_PENJUALAN fill:#ffe0b2,stroke:#e65100,color:#000
+    style C_SETTINGS fill:#ffe0b2,stroke:#e65100,color:#000
+    
+    style MODELS fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
+    style UTILS fill:#c8e6c9,stroke:#2e7d32,color:#000
+    style PAGES fill:#a5d6a7,stroke:#388e3c,color:#000

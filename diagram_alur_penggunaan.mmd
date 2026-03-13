@@ -1,0 +1,95 @@
+---
+config:
+  layout: dagre
+  look: handDrawn
+  htmlLabels: true
+---
+flowchart TB
+    %% ========== START ==========
+    START[["🚀 Mulai Aplikasi"]]
+    
+    %% ========== LOGIN ==========
+    START --> LOGIN["🔐 Login<br/>Masukkan Username & Password"]
+    LOGIN --> AUTH_CHECK{"✓ Login<br/>Berhasil?"}
+    AUTH_CHECK -->|❌ Gagal| LOGIN
+    AUTH_CHECK -->|✅ Berhasil| CEKROLE{"Cek Role<br/>User"}
+    
+    %% ========== ADMIN FLOW ==========
+    CEKROLE -->|👨‍💼 Admin| ADMIN_DASH["📊 Dashboard Admin"]
+    
+    subgraph ADMIN_MENU["⚙️ Menu Admin"]
+        ADMIN_DASH --> ADMIN_CHOICE{"Pilih Menu"}
+        
+        ADMIN_CHOICE -->|1| STOK["📦 Kelola Stok"]
+        STOK --> STOK_OPS{"Operasi"}
+        STOK_OPS -->|Lihat| STOK_VIEW["👁️ Lihat Stok"] --> ADMIN_DASH
+        STOK_OPS -->|Tambah| STOK_ADD["➕ Tambah Stok"] --> ADMIN_DASH
+        STOK_OPS -->|Edit| STOK_EDIT["✏️ Edit Stok"] --> ADMIN_DASH
+        
+        ADMIN_CHOICE -->|2| USER["👥 Kelola Karyawan"]
+        USER --> USER_OPS{"Operasi"}
+        USER_OPS -->|Lihat| USER_VIEW["👁️ Lihat Daftar"] --> ADMIN_DASH
+        USER_OPS -->|Tambah| USER_ADD["➕ Tambah Karyawan"] --> ADMIN_DASH
+        USER_OPS -->|Edit| USER_EDIT["✏️ Edit Karyawan"] --> ADMIN_DASH
+        
+        ADMIN_CHOICE -->|3| PENJUAL["📈 Lihat Penjualan"]
+        PENJUAL --> ADMIN_DASH
+        
+        ADMIN_CHOICE -->|4| ANALISIS["📊 Analisis Data"]
+        ANALISIS --> ADMIN_DASH
+        
+        ADMIN_CHOICE -->|5| SETTING["⚙️ Pengaturan Sistem"]
+        SETTING --> ADMIN_DASH
+        
+        ADMIN_CHOICE -->|Logout| LOGOUT_A["🚪 Logout Admin"]
+    end
+    
+    LOGOUT_A --> END_A[["✓ Selesai - Admin"]]
+    
+    %% ========== KARYAWAN FLOW ==========
+    CEKROLE -->|👨‍💻 Karyawan| KARY_DASH["📋 Dashboard Karyawan"]
+    
+    subgraph KARY_MENU["📱 Menu Karyawan"]
+        KARY_DASH --> KARY_CHOICE{"Pilih Menu"}
+        
+        KARY_CHOICE -->|1| KARY_STOK["📦 Lihat Stok"]
+        KARY_STOK --> KARY_DASH
+        
+        KARY_CHOICE -->|2| KARY_JUAL["📝 Catat Penjualan"]
+        KARY_JUAL --> KARY_JUAL_OPS{"Aksi"}
+        KARY_JUAL_OPS -->|Catat Baru| KARY_INPUT["✏️ Input Penjualan"] --> KARY_DASH
+        KARY_JUAL_OPS -->|Edit| KARY_EDIT["✏️ Edit Penjualan"] --> KARY_DASH
+        
+        KARY_CHOICE -->|3| KARY_HIST["📊 Lihat Riwayat"]
+        KARY_HIST --> KARY_DASH
+        
+        KARY_CHOICE -->|Logout| LOGOUT_K["🚪 Logout Karyawan"]
+    end
+    
+    LOGOUT_K --> END_K[["✓ Selesai - Karyawan"]]
+    
+    %% ========== STYLING ==========
+    classDef start fill:#90EE90,stroke:#228B22,stroke-width:3px,color:#000
+    classDef ending fill:#FFB6C6,stroke:#DC143C,stroke-width:3px,color:#000
+    classDef process fill:#87CEEB,stroke:#4682B4,stroke-width:2px,color:#fff
+    classDef decision fill:#FFD700,stroke:#FFA500,stroke-width:2px,color:#000
+    classDef admin_sub fill:#FFE4E1,stroke:#FF6B6B,stroke-width:2px,color:#000
+    classDef kary_sub fill:#E0F7FF,stroke:#4ECDC4,stroke-width:2px,color:#000
+    
+    class START,END_A,END_K start
+    class END_A,END_K ending
+    class LOGIN,LOGOUT_A,LOGOUT_K process
+    class AUTH_CHECK,CEKROLE,ADMIN_CHOICE,KARY_CHOICE,STOK_OPS,USER_OPS,KARY_JUAL_OPS decision
+    class ADMIN_MENU admin_sub
+    class KARY_MENU kary_sub
+
+    %% ========== LEGEND ==========
+    %% menampilkan keterangan warna di diagram sehingga pembaca
+    %% tahu arti setiap palet yang digunakan
+    subgraph LEGEND["📘 Keterangan"]
+        LEG_START[/"Hijau: Awal/Akhir"/]:::start
+        LEG_PROCESS[/"Biru: Proses"/]:::process
+        LEG_DECISION[/"Kuning: Keputusan"/]:::decision
+        LEG_ADMIN[/"Merah Muda: Area Admin"/]:::admin_sub
+        LEG_KARY[/"Cyan: Area Karyawan"/]:::kary_sub
+    end                              

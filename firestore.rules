@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    // ================= USERS =================
+    match /users/{userId} {
+      // Semua authenticated user bisa READ users collection
+      allow read: if isLoggedIn();
+      
+      // User sendiri bisa update profile mereka
+      allow update: if isLoggedIn() && request.auth.uid == userId;
+      
+      // CREATE user: Hanya authenticated user
+      allow create: if isLoggedIn() && 
+                       request.resource.data.role != null &&
+                       request.resource.data.username != null;
+      
+      // DELETE: Authenticated user bisa delete
+      allow delete: if isLoggedIn();
+    }
+
+    // ================= STOK =================
+    match /stok/{docId} {
+      allow read: if isLoggedIn();
+
+      allow create: if isLoggedIn();
+      
+      allow update: if isLoggedIn() && 
+        request.resource.data.jumlah is int &&
+        request.resource.data.jumlah >= 0;
+
+      allow delete: if isLoggedIn();
+    }
+
+    // ================= PENJUALAN =================
+    match /penjualan/{docId} {
+      allow read: if isLoggedIn();
+      
+      allow create: if isLoggedIn();
+      
+      allow update: if isLoggedIn();
+      
+      allow delete: if isLoggedIn();
+    }
+
+    // ================= SETTINGS =================
+match /settings/{docId} {
+  allow read: if true;         
+  allow write: if isLoggedIn(); 
+}
+  }
+}

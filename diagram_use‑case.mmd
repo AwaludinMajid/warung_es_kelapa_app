@@ -1,0 +1,89 @@
+---
+config:
+  layout: fixed
+---
+flowchart LR
+ subgraph SYSTEM["🏪 WARUNG ES KELAPA - Sistem Manajemen"]
+        UC_LOGIN["Login"]
+        UC_LOGOUT["🚪 Logout"]
+        UC_DASH_ADMIN["📊 Dashboard Admin"]
+        UC_KELOLA_STOK["📦 Kelola Stok"]
+        UC_LIHAT_STOK["👁️ Lihat Stok"]
+        UC_TAMBAH_STOK["➕ Tambah Stok"]
+        UC_EDIT_STOK["✏️ Edit Stok"]
+        UC_KELOLA_USER["👥 Kelola Karyawan"]
+        UC_LIHAT_USER["👁️ Lihat Daftar"]
+        UC_TAMBAH_USER["➕ Tambah Karyawan"]
+        UC_EDIT_USER["✏️ Edit Karyawan"]
+        UC_HAPUS_USER["🗑️ Hapus Karyawan"]
+        UC_LIHAT_PENJUALAN["📈 Lihat Penjualan"]
+        UC_ANALISIS["📊 Analisis Data"]
+        UC_SETTINGS["⚙️ Pengaturan Sistem"]
+        UC_EDIT_INFO["📝 Edit Info Warung"]
+        UC_EDIT_JAM["⏰ Edit Jam Buka"]
+        UC_EDIT_KONTAK["📞 Edit Kontak"]
+        UC_DASH_KARYAWAN["📋 Dashboard Karyawan"]
+        UC_CATAT_PENJUALAN["📝 Catat Penjualan"]
+        UC_EDIT_PENJUALAN["✏️ Edit Penjualan"]
+  end
+ subgraph LEGEND["📘 Keterangan Warna"]
+    direction TB
+        LEG_ACTOR["🔹 Biru — Aktor (ADMIN, KARYAWAN)"]
+        LEG_AUTH["🟨 Kuning — Autentikasi (Login, Logout)"]
+        LEG_ADMIN["🟥 Merah — Fitur Admin"]
+        LEG_EMP["🟩 Hijau — Fitur Karyawan"]
+        LEG_SET["🟪 Ungu — Pengaturan Sistem"]
+        LEG_SYS["⬜ Abu-abu — Batas Sistem"]
+  end
+    UC_KELOLA_STOK --> UC_LIHAT_STOK & UC_TAMBAH_STOK & UC_EDIT_STOK
+    UC_KELOLA_USER --> UC_LIHAT_USER & UC_TAMBAH_USER & UC_EDIT_USER & UC_HAPUS_USER
+    UC_SETTINGS --> UC_EDIT_INFO & UC_EDIT_JAM & UC_EDIT_KONTAK
+    ADMIN["👤<br>ADMIN"] -- login --> UC_LOGIN
+    ADMIN -- akses --> UC_DASH_ADMIN
+    ADMIN -- kelola --> UC_KELOLA_STOK & UC_KELOLA_USER
+    ADMIN -- lihat --> UC_LIHAT_PENJUALAN
+    ADMIN -- analisis --> UC_ANALISIS
+    ADMIN -- atur --> UC_SETTINGS
+    ADMIN -- logout --> UC_LOGOUT
+    KARYAWAN["👤<br>KARYAWAN"] -- login --> UC_LOGIN
+    KARYAWAN -- akses --> UC_DASH_KARYAWAN
+    KARYAWAN -- lihat --> UC_LIHAT_STOK & UC_LIHAT_PENJUALAN
+    KARYAWAN -- catat --> UC_CATAT_PENJUALAN
+    KARYAWAN -- edit --> UC_EDIT_PENJUALAN
+    KARYAWAN -- logout --> UC_LOGOUT
+
+     UC_LOGIN:::authUC
+     UC_LOGOUT:::authUC
+     UC_DASH_ADMIN:::adminUC
+     UC_KELOLA_STOK:::adminUC
+     UC_LIHAT_STOK:::adminUC
+     UC_TAMBAH_STOK:::adminUC
+     UC_EDIT_STOK:::adminUC
+     UC_KELOLA_USER:::adminUC
+     UC_LIHAT_USER:::adminUC
+     UC_TAMBAH_USER:::adminUC
+     UC_EDIT_USER:::adminUC
+     UC_HAPUS_USER:::adminUC
+     UC_LIHAT_PENJUALAN:::adminUC
+     UC_ANALISIS:::adminUC
+     UC_SETTINGS:::settingUC
+     UC_EDIT_INFO:::settingUC
+     UC_EDIT_JAM:::settingUC
+     UC_EDIT_KONTAK:::settingUC
+     UC_DASH_KARYAWAN:::employeeUC
+     UC_CATAT_PENJUALAN:::employeeUC
+     UC_EDIT_PENJUALAN:::employeeUC
+     LEG_ACTOR:::actor
+     LEG_AUTH:::authUC
+     LEG_ADMIN:::adminUC
+     LEG_EMP:::employeeUC
+     LEG_SET:::settingUC
+     LEG_SYS:::systemBound
+     ADMIN:::actor
+     KARYAWAN:::actor
+    classDef actor fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff,font-weight:bold,font-size:14px
+    classDef authUC fill:#FFD93D,stroke:#F08C00,stroke-width:2px,color:#333,font-weight:bold
+    classDef adminUC fill:#FF6B6B,stroke:#C92A2A,stroke-width:2px,color:#fff
+    classDef employeeUC fill:#4ECDC4,stroke:#0B7285,stroke-width:2px,color:#fff
+    classDef settingUC fill:#A8A8FF,stroke:#5555FF,stroke-width:2px,color:#fff
+    classDef systemBound fill:#E0E0E0,stroke:#333,stroke-width:2px,color:#333

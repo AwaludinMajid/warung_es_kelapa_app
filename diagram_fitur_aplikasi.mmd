@@ -1,0 +1,146 @@
+---
+config:
+  layout: elk
+---
+graph TB
+    APP["🏪 WARUNG ES KELAPA - POS System"]
+    
+    subgraph AUTH["🔐 Autentikasi"]
+        AUTH_LOGIN["Login<br/>Username & Password"]
+        AUTH_ROLE["Role Detection<br/>Admin / Karyawan"]
+        AUTH_LOGOUT["Logout"]
+    end
+    
+    subgraph ADMIN["👨‍💼 FITUR ADMIN"]
+        subgraph DASH_A["Dashboard Admin"]
+            DA1["📊 Statistik Penjualan"]
+            DA2["📦 Stok Overview"]
+            DA3["👥 Jumlah Karyawan"]
+            DA4["📈 Chart Penjualan 7 Hari"]
+            DA5["🔥 Top Products"]
+        end
+        
+        subgraph STOK_A["Manajemen Stok"]
+            SA1["👁️ Lihat Stok"]
+            SA2["➕ Tambah Stok"]
+            SA3["✏️ Edit Stok"]
+            SA4["🗑️ Hapus Produk"]
+            SA5["⚠️ Stok Kritis"]
+        end
+        
+        subgraph USER_A["Manajemen Karyawan"]
+            UA1["👁️ Daftar Karyawan"]
+            UA2["➕ Tambah Karyawan"]
+            UA3["✏️ Edit Data Karyawan"]
+            UA4["🗑️ Hapus Karyawan"]
+            UA5["📊 Aktivitas Karyawan"]
+        end
+        
+        subgraph ANALISIS_A["Analisis & Laporan"]
+            AAL1["📊 Grafik Penjualan"]
+            AAL2["📈 Laporan Bulanan"]
+            AAL3["🔍 Filter Tanggal"]
+            AAL4["💾 Export Laporan"]
+        end
+        
+        subgraph SETTING_A["Pengaturan Sistem"]
+            AST1["📝 Edit Nama Warung"]
+            AST2["⏰ Jam Operasional"]
+            AST3["📞 Kontak & WhatsApp"]
+            AST4["🗺️ Lokasi & Maps"]
+        end
+        
+        subgraph PENJUAL_A["Riwayat Penjualan"]
+            APJ1["📋 Daftar Transaksi"]
+            APJ2["🔍 Filter & Search"]
+            APJ3["💰 Total Penjualan"]
+            APJ4["📊 Statistik Detail"]
+        end
+    end
+    
+    subgraph KARYAWAN["👨‍💻 FITUR KARYAWAN"]
+        subgraph DASH_K["Dashboard Karyawan"]
+            DK1["📊 Total Transaksi Hari Ini"]
+            DK2["💰 Penjualan Hari Ini"]
+            DK3["📦 Stok Kritis"]
+            DK4["⏱️ Jam Kerja"]
+        end
+        
+        subgraph PENJUALAN_K["Pencatatan Penjualan"]
+            PK1["📝 Input Penjualan Baru"]
+            PK2["🛒 Pilih Produk"]
+            PK3["🔢 Input Jumlah & Harga"]
+            PK4["💾 Simpan Transaksi"]
+            PK5["✏️ Edit Penjualan"]
+            PK6["🗑️ Hapus Transaksi"]
+        end
+        
+        subgraph LIHAT_K["Lihat Data"]
+            LK1["👁️ Lihat Stok Produk"]
+            LK2["📋 Riwayat Penjualan"]
+            LK3["🔍 Cari Transaksi"]
+        end
+    end
+    
+    subgraph DATABASE["🗄️ Firebase / Firestore"]
+        DB1["👥 Collection: users<br/>Email, Nama, Role, Timestamp"]
+        DB2["📦 Collection: stok<br/>Nama Produk, Harga, Jumlah"]
+        DB3["🧾 Collection: penjualan<br/>Items, Total, Tanggal, Harga"]
+        DB4["⚙️ Collection: settings<br/>Nama Warung, Jam, Kontak, Lokasi"]
+    end
+    
+    subgraph API["☁️ Firebase Services"]
+        API1["🔐 Firebase Auth"]
+        API2["💾 Cloud Firestore"]
+        API3["☁️ Real-time Sync"]
+    end
+    
+    %% Connections
+    APP --> AUTH
+    AUTH --> AUTH_LOGIN
+    AUTH --> AUTH_ROLE
+    AUTH --> AUTH_LOGOUT
+    
+    AUTH_ROLE -->|Admin| ADMIN
+    AUTH_ROLE -->|Karyawan| KARYAWAN
+    
+    ADMIN --> DASH_A
+    ADMIN --> STOK_A
+    ADMIN --> USER_A
+    ADMIN --> ANALISIS_A
+    ADMIN --> SETTING_A
+    ADMIN --> PENJUAL_A
+    
+    KARYAWAN --> DASH_K
+    KARYAWAN --> PENJUALAN_K
+    KARYAWAN --> LIHAT_K
+    
+    DASH_A --> DATABASE
+    STOK_A --> DATABASE
+    USER_A --> DATABASE
+    ANALISIS_A --> DATABASE
+    PENJUAL_A --> DATABASE
+    
+    PENJUALAN_K --> DATABASE
+    LIHAT_K --> DATABASE
+    
+    DATABASE --> API
+    
+    %% Styling
+    style APP fill:#2c3e50,stroke:#000,color:#fff,stroke-width:3px
+    style AUTH fill:#e74c3c,stroke:#c0392b,stroke-width:2px,color:#fff
+    style ADMIN fill:#3498db,stroke:#2980b9,stroke-width:2px,color:#fff
+    style KARYAWAN fill:#2ecc71,stroke:#27ae60,stroke-width:2px,color:#fff
+    style DATABASE fill:#f39c12,stroke:#d68910,stroke-width:2px,color:#fff
+    style API fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+    
+    style DASH_A fill:#5dade2,stroke:#2980b9,color:#fff
+    style STOK_A fill:#5dade2,stroke:#2980b9,color:#fff
+    style USER_A fill:#5dade2,stroke:#2980b9,color:#fff
+    style ANALISIS_A fill:#5dade2,stroke:#2980b9,color:#fff
+    style SETTING_A fill:#5dade2,stroke:#2980b9,color:#fff
+    style PENJUAL_A fill:#5dade2,stroke:#2980b9,color:#fff
+    
+    style DASH_K fill:#58d68d,stroke:#27ae60,color:#fff
+    style PENJUALAN_K fill:#58d68d,stroke:#27ae60,color:#fff
+    style LIHAT_K fill:#58d68d,stroke:#27ae60,color:#fff
