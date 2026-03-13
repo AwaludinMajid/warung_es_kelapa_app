@@ -113,28 +113,6 @@ lib/
 
 ---
 
-## Screenshot Aplikasi
-
-Tambahkan screenshot aplikasi agar lebih mudah dipahami.
-
-Contoh:
-
-```
-screenshots/login.png
-screenshots/dashboard.png
-screenshots/transaksi.png
-```
-
-Lalu tampilkan di README seperti ini:
-
-![Login](screenshots/login.png)
-
-![Dashboard](screenshots/dashboard.png)
-
-![Transaksi](screenshots/transaksi.png)
-
----
-
 ## Tujuan Project
 
 Project ini dibuat untuk:
@@ -155,3 +133,4 @@ GitHub:
 https://github.com/Enryu9954
 
 ---
+
