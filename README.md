@@ -142,7 +142,7 @@ Teknik Informatika
 Universitas Pancasakti Bekasi
 
 GitHub:  
-https://github.com/Enryu9954
+https://github.com/AwaludinMajid
 
 ---
 
